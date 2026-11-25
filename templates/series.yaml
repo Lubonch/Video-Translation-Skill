@@ -1,0 +1,73 @@
+# Series manifest — instance template.
+# Copy to series/<code>/series.yaml and edit. Validated by `vts doctor`.
+# Docs: docs/architecture.md
+
+schema: 1
+
+# Stable slug. Lowercase, no spaces. Used by the engine and for skill naming.
+code: my-series
+
+# Human-readable title.
+name: My Series
+
+languages:
+  # Ordered list of accepted source languages, or [auto].
+  # `auto` makes the engine classify by content using pack stopwords.
+  source: [auto]
+  # Single target language. Must have a language pack in languages/<code>.yaml.
+  target: es
+
+paths:
+  # All paths are relative to this series directory unless absolute.
+  original: Original
+  sub_source: Subtitulos/Originales
+  sub_target: Subtitulos/Generados
+  deliveries: Generados
+  # User-provided reference material. Read-only. Point outside the workspace if needed.
+  context: contexto
+
+delivery:
+  # mkv-softsub          default: copy streams, embed target subtitle
+  # mp4-hardsub          burn subtitles, only on explicit user request
+  # mkv-softsub-clean    burned-in subtitles removed, clean softsub
+  # mp4-hardsub-opaque   opaque box style, explicit exception only
+  format: mkv-softsub
+
+  # Naming templates. {key} is the resolved episode key.
+  # Do not put target-language markers in the subtitle name; language is classified
+  # by content, not by suffix.
+  subtitle_name: "{key}_target.ass"
+  video_name: "{key}.mkv"
+
+  # Optional ffmpeg settings for hardsub/clean formats.
+  # hardsub: { crf: 18, preset: veryfast }
+  # clean:   { crf: 17, preset: medium }
+
+keys:
+  # Turn a filename into an episode key. Rules are evaluated in order; first match wins.
+  # Types: contains, contains_all, regex (first match), literal, strategy: single.
+  rules:
+    - regex: '^(\d+)'
+      pad: 2
+    # - contains: "Special"
+    #   key: special
+    # - strategy: single
+  # pad: 2 | 3 | decimal
+  # Explicit overrides applied after resolution.
+  map: {}
+
+qa:
+  # Cast and gender ledger used by agreement checks.
+  guide: characters
+  # Waivers: <file> <#cue|*> <reason>
+  waivers: Subtitulos/audit-waivers.txt
+  # Optional frozen baseline for regression detection.
+  # baseline: .vts/evidence/baseline.json
+
+# Registry for this series. The root aggregate is derived from all series registries.
+registry: generated.md
+
+# active | completed
+# `completed` asserts the series is fully translated and delivered; the engine stops
+# listing pending work for it but never flips this value on its own.
+status: active

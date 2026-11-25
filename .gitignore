@@ -1,0 +1,39 @@
+# Media and generated artifacts
+*.mkv
+*.mp4
+*.avi
+*.mov
+*.webm
+*.wav
+*.flac
+
+# User-provided context is read-only input, not versioned by default
+series/*/contexto/
+
+# Scratch and caches
+series/*/temp/
+.vts/cache/
+.vts/evidence/*.tmp
+
+# Local agent memory (binary SQLite, not shareable)
+.ancleto/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Runtime skill mirrors created by `vts link-skills`
+.opencode/skills/
+.agent/skills/
+
+# Logs
+*.log

@@ -1,0 +1,147 @@
+# English language pack.
+# Reference pack for source-side work: detection and residual checks.
+# Docs: docs/architecture.md §7
+
+schema: 1
+code: en
+name: English
+script: latin
+roles: [source]
+
+grammatical_gender: false
+
+checks:
+  spelling: hunspell
+  punctuation: false
+  gender_concordance: false
+  residual_source: true
+
+detection:
+  stopwords:
+    - the
+    - you
+    - is
+    - are
+    - and
+    - to
+    - of
+    - my
+    - he
+    - she
+    - it
+    - that
+    - this
+    - what
+    - do
+    - not
+    - have
+    - was
+    - will
+    - would
+    - could
+    - should
+    - there
+    - their
+    - they
+    - we
+    - your
+    - i'm
+    - you're
+    - don't
+    - doesn't
+    - can't
+    - won't
+    - isn't
+    - what's
+    - that's
+    - it's
+    - let's
+    - i've
+    - we've
+    - you've
+    - who
+    - which
+    - when
+    - where
+    - why
+    - how
+    - because
+    - about
+    - from
+    - with
+    - without
+    - for
+    - but
+    - or
+    - if
+    - so
+    - just
+    - really
+    - very
+    - much
+    - more
+    - most
+    - some
+    - any
+    - all
+    - know
+    - think
+    - want
+    - need
+    - like
+    - look
+    - make
+    - take
+    - come
+    - go
+    - get
+    - give
+    - see
+    - say
+    - tell
+    - ask
+    - try
+    - use
+    - find
+    - here
+    - now
+    - then
+    - again
+    - still
+    - even
+    - only
+    - also
+    - been
+    - being
+    - had
+    - has
+    - did
+    - does
+    - were
+    - gonna
+    - wanna
+    - hey
+    - yeah
+    - okay
+    - well
+    - right
+  min_tokens: 3
+  min_hits: 2
+
+spellcheck:
+  backend: hunspell
+  dictionary: en_US
+  require_available: false
+
+punctuation:
+  opening_question: ""
+  opening_exclamation: ""
+  quote_marks: ["\"", "'"]
+
+gender:
+  values: ["?"]
+  neutralization_templates: []
+
+style:
+  honorifics: [Mr., Mrs., Ms., Dr.]
+  notes: English does not mark grammatical gender; no agreement checks.

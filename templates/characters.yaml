@@ -1,0 +1,43 @@
+# Character ledger — instance template.
+# Copy to series/<code>/characters.yaml and append entries. Append-only.
+# Docs: docs/architecture.md §6
+#
+# Gender is only enforced when the target language pack declares
+# `grammatical_gender: true`. `?` means no verified evidence: neutralize, never guess.
+# A previous target-language translation is never evidence of gender.
+
+schema: 1
+series: my-series
+
+entries:
+  - name: Minami
+    aliases: [Señorita Minami]
+    gender: f                  # m | f | mf | ? | n
+    gender_evidence: "ep39.srt:31 — «Señorita Minami»"
+    register: informal
+    status: confirmed
+    notes: Protagonist.
+
+  - name: Tsutomu
+    aliases: []
+    gender: m
+    gender_evidence: "ep39.srt:44 — masculine treatment in source"
+    register: informal
+    status: confirmed
+    notes: Supporting character.
+
+  - name: Seven
+    aliases: [Seventeen]
+    gender: "?"
+    gender_evidence: none
+    register: neutral
+    status: open
+    notes: No gender marker in source. Use neutral constructions.
+
+  - name: KAIJU
+    aliases: []
+    gender: "?"
+    gender_evidence: none
+    register: neutral
+    status: open
+    notes: Creature category; agreement follows the narrated species.

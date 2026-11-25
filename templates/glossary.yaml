@@ -1,0 +1,52 @@
+# Glossary ledger — instance template.
+# Copy to series/<code>/glossary.yaml and append entries. Append-only.
+# Docs: docs/architecture.md §6
+#
+# Rules:
+# - Every entry needs evidence to become `confirmed`.
+# - New findings are added as `proposed`; promotion is explicit, never automatic.
+# - To replace an entry, append a new one with `supersedes: <term>`.
+
+schema: 1
+series: my-series
+
+entries:
+  - term: Nightmare
+    aliases: [Nightmares]
+    translation: Nightmare
+    action: keep            # keep | translate | transliterate
+    category: term          # name | term | move | sign | song | other
+    status: confirmed       # proposed | confirmed | rejected | retired
+    evidence: "ep24.srt:118"
+    episodes: [24, 25]
+    notes: Keep as a proper noun with target-language articles.
+
+  - term: sitrep
+    aliases: []
+    translation: informe de situación
+    action: translate
+    category: term
+    status: confirmed
+    evidence: "ep24.srt:203"
+    episodes: [24]
+    notes: Never "informe de estado".
+
+  - term: Henshin
+    aliases: []
+    translation: Henshin
+    action: keep
+    category: move
+    status: confirmed
+    evidence: "user-confirmation"
+    episodes: []
+    notes: Transformation call, verbatim.
+
+  - term: EDO STADIUM
+    aliases: []
+    translation: ESTADIO EDO
+    action: translate
+    category: sign
+    status: proposed
+    evidence: "ep27.srt:412"
+    episodes: [27]
+    notes: On-screen sign; preserve per-letter color tags if present.

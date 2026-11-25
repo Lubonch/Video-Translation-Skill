@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-translation-skills"
+version = "0.1.0"
+description = "Shareable toolkit for language-agnostic subtitle translation and video delivery"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "lubonch" }]
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+vts = "vts.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = { "" = "engine" }
+packages = ["vts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["engine"]
+addopts = "-q"

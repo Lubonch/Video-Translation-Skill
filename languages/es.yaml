@@ -1,0 +1,120 @@
+# Spanish language pack.
+# Reference pack for target-side work: detection, spelling, punctuation, agreement.
+# Docs: docs/architecture.md §7
+
+schema: 1
+code: es
+name: Spanish
+script: latin
+roles: [target, source]
+
+grammatical_gender: true
+
+checks:
+  spelling: hunspell
+  punctuation: true
+  gender_concordance: true
+  residual_source: true
+
+detection:
+  stopwords:
+    - el
+    - la
+    - los
+    - las
+    - un
+    - una
+    - unos
+    - unas
+    - de
+    - del
+    - que
+    - es
+    - está
+    - están
+    - "no"
+    - se
+    - te
+    - me
+    - lo
+    - le
+    - les
+    - mi
+    - su
+    - sus
+    - pero
+    - como
+    - más
+    - muy
+    - qué
+    - cómo
+    - hay
+    - tiene
+    - esto
+    - eso
+    - esta
+    - este
+    - también
+    - ahora
+    - bien
+    - todo
+    - nada
+    - sí
+    - ya
+    - vas
+    - voy
+    - eres
+    - soy
+    - somos
+    - son
+    - fue
+    - eran
+    - ser
+    - estar
+    - para
+    - por
+    - con
+    - sin
+    - cuando
+    - donde
+    - porque
+    - aunque
+  min_tokens: 3
+  min_hits: 2
+
+spellcheck:
+  backend: hunspell
+  dictionary: es_ES
+  require_available: false
+
+punctuation:
+  opening_question: "¿"
+  opening_exclamation: "¡"
+  quote_marks: ["«", "»", "\""]
+
+gender:
+  values: [m, f, mf, "?", n]
+  neutralization_templates:
+    - from: "estoy agotado|estoy agotada"
+      to: "se me nota el cansancio"
+    - from: "estoy seguro|estoy segura"
+      to: "seguro que"
+    - from: "estás cansado|estás cansada"
+      to: "se te nota el cansancio"
+    - from: "bienvenido|bienvenida"
+      to: "te damos la bienvenida"
+    - from: "estabas seguro|estabas segura"
+      to: "lo tenías claro"
+    - from: "eres listo|eres lista"
+      to: "no se te escapa nada"
+    - from: "lo vi|la vi"
+      to: "le vi"
+  guidance:
+    - "When gender is unknown, rewrite the line so it needs no agreement."
+    - "Never use the masculine as a default for an unknown character."
+    - "Roles (agent, manager, director) are not evidence of gender."
+    - "A previous Spanish translation is never evidence of gender."
+
+style:
+  honorifics: [Sr., Sra., Srta., Dr., Dra.]
+  notes: Use opening question and exclamation marks. Prefer neutral constructions when unsure.

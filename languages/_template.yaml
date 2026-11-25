@@ -1,0 +1,47 @@
+# Language pack template.
+# Copy to languages/<code>.yaml. No Python changes are required to add a language.
+# Docs: docs/architecture.md §7
+#
+# Declare only what you can support. Anything you cannot support must be declared
+# `none`/`false` so the pipeline degrades explicitly instead of guessing.
+
+schema: 1
+code: xx
+name: Example
+script: latin            # latin | cyrillic | han | kana | hangul | arabic | other
+roles: [source, target]  # what this pack can be used for
+
+# Enables agreement checks against characters.yaml and neutralization guidance.
+grammatical_gender: false
+
+checks:
+  spelling: none           # hunspell | aspell | none
+  punctuation: false       # language-specific marks (¿ ¡ « » …)
+  gender_concordance: false
+  residual_source: true    # detect untranslated fragments from the source language
+
+detection:
+  # Content-based identification. Set to none if you cannot provide stopwords.
+  stopwords: []
+  min_tokens: 3            # ignore very short cues
+  min_hits: 2              # stopword hits required to classify a cue
+
+spellcheck:
+  backend: none            # hunspell | aspell | none
+  dictionary: ""           # e.g. es_ES, en_US
+  require_available: false # true = fail the gate if the dictionary is missing
+
+punctuation:
+  opening_question: ""
+  opening_exclamation: ""
+  quote_marks: []
+
+gender:
+  values: [m, f, mf, "?", n]
+  neutralization_templates: []
+  # - from: "pattern a|pattern b"
+  #   to: "neutral rewrite"
+
+style:
+  honorifics: []
+  notes: ""
