@@ -186,6 +186,8 @@ Rules:
 - An entry without evidence cannot be `confirmed`.
 - Promotion from `proposed` to `confirmed` is explicit; the engine never does it.
 - Superseding an entry appends a new entry with a `supersedes` field. History is preserved.
+- Ledgers are machine-owned: the engine rewrites them on every change and does not preserve
+  hand-written comments. Keep prose in the generated Markdown views.
 
 ### 6.3 Glossary entries
 
@@ -242,6 +244,17 @@ Degradation rules:
 - `detection: none` → language by content is `indeterminate`, reported as a finding.
 - Missing pack for a language → `vts doctor` reports it, and the stage is skipped explicitly.
 - A pack never changes engine behavior by code path; only through declared capabilities.
+
+Spell strategy is hybrid and context-adaptive, mirroring distribution (D2):
+
+| Context | Deterministic pass | Model pass |
+|---|---|---|
+| Dictionary available | Candidate list from `hunspell`/`aspell` | Grammar, agreement, context, proper nouns |
+| No dictionary | `not-supported` | Full review queue; never auto-fixed |
+| Short or stylized cue | Skipped by threshold | Reviewed in context |
+
+The engine reports candidates; it never rewrites text. The model resolves each candidate by
+reading the full line, and the gate only fails on confirmed defects.
 
 Language packs ship for English and Spanish as references. Other languages are added by
 users with `language-pack-authoring`; no Python changes are required.
@@ -365,7 +378,9 @@ manual instructions. Nothing requires the CLI to read or translate a subtitle.
 - `vts init [dir]` scaffolds a workspace, asks for languages, and validates the result.
 - `vts validate [dir]` runs schema and cross-reference checks only.
 - `vts doctor` checks Python, ffmpeg/ffprobe, packs, manifest validity, and skill linkage.
-- `vts series add <code>` creates the series directory and manifest.
+- `vts series add <code>` creates the series directory, ledgers, registry, and thin skill.
+- `vts context extract|confirm|reject|view` builds and renders the context ledger.
+- `vts skill render --series <code>` regenerates the thin series skill deterministically.
 - `vts link-skills` copies or links `skills/*` into the runtime skill directory
   (`.opencode/skills` by default, configurable).
 - `vts qa`, `vts render`, `vts registry`, `vts retime` wrap engine entry points.
@@ -412,7 +427,7 @@ To avoid a half-translated schema:
 | # | Decision | Proposed | Status |
 |---|---|---|---|
 | D1 | Distribution | context-adaptive: skills work standalone; `vts` is used when a workspace exists; manual copy supported | accepted |
-| D2 | Spell backend | optional `hunspell`/`aspell`; `none` degrades explicitly | proposed |
+| D2 | Spell backend | hybrid, context-adaptive: dictionary (`hunspell`/`aspell`) when available, LLM review for grammar and context; pack declares capabilities | accepted |
 | D3 | Gender storage | field in `characters.yaml`; neutralization in language pack; Markdown view generated | proposed |
 | D4 | `contexto/` | read-only, path configurable, never written | proposed |
 | D5 | MVP scope | phases 0–3; burned-subtitle removal in phase 4 | accepted |

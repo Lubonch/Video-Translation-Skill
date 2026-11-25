@@ -55,3 +55,61 @@ def test_doctor_json_is_machine_readable(tmp_path: Path, capsys) -> None:
 def test_validate_outside_workspace_fails(tmp_path: Path, capsys) -> None:
     assert main(["validate", str(tmp_path)]) == 1
     assert "no workspace found" in capsys.readouterr().err
+
+
+SAMPLE_SRT = """1
+00:00:01,000 --> 00:00:02,000
+Minami: KAIJU attack!
+
+2
+00:00:02,000 --> 00:00:03,000
+Minami, the KAIJU is gone.
+"""
+
+
+def test_series_and_context_flow(tmp_path: Path, capsys) -> None:
+    workspace = tmp_path / "ws"
+    assert main(["init", str(workspace)]) == 0
+    assert main(["series", "add", "demo", "--name", "Demo", str(workspace)]) == 0
+
+    source = workspace / "series" / "demo" / "Subtitulos" / "Originales" / "01.srt"
+    source.write_text(SAMPLE_SRT, encoding="utf-8")
+
+    assert main(["context", "extract", "--series", "demo", str(workspace)]) == 0
+    assert "Minami" in capsys.readouterr().out
+
+    assert (
+        main(
+            [
+                "context",
+                "confirm",
+                "--series",
+                "demo",
+                "--kind",
+                "character",
+                "--name",
+                "Minami",
+                "--gender",
+                "f",
+                "--evidence",
+                "01.srt:1",
+                str(workspace),
+            ]
+        )
+        == 0
+    )
+    assert "confirmed" in capsys.readouterr().out
+
+    assert main(["context", "view", "--series", "demo", str(workspace)]) == 0
+    assert (workspace / "series" / "demo" / "views" / "characters.md").is_file()
+
+    assert main(["validate", str(workspace)]) == 0
+    assert main(["doctor", str(workspace)]) == 0
+
+
+def test_series_add_twice_fails(tmp_path: Path, capsys) -> None:
+    workspace = tmp_path / "ws"
+    assert main(["init", str(workspace)]) == 0
+    assert main(["series", "add", "demo", str(workspace)]) == 0
+    assert main(["series", "add", "demo", str(workspace)]) == 1
+    assert "already exists" in capsys.readouterr().err

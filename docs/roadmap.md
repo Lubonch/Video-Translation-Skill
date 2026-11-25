@@ -35,6 +35,9 @@ Exit criteria:
 
 ## Phase 1 — Context and series onboarding (M)
 
+Status: implemented (2026-11-25) — `vts series add`, `vts context extract|confirm|reject|view`,
+deterministic skill rendering, generated Markdown views, and a read-only guard for context.
+
 Goal: a user can onboard a series end-to-end and get a usable ledger and skill.
 
 Deliverables:

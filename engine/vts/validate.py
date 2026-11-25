@@ -101,6 +101,13 @@ def validate_config(data: Any, path: Path) -> Report:
                 if name in tools and not isinstance(tools[name], str):
                     report.error(path, f"tools.{name}", "expected a string path or 'auto'")
 
+    runtime = data.get("runtime")
+    if runtime is not None:
+        if not isinstance(runtime, dict):
+            report.error(path, "runtime", "expected a mapping")
+        else:
+            check_str(report, runtime, path, "skills_dir", prefix="runtime.")
+
     return report
 
 
@@ -384,7 +391,9 @@ def validate_glossary(data: Any, path: Path, *, expected_series: str | None = No
         prefix = f"{field}."
         check_required(report, entry, path, ("term", "translation", "action", "category", "status"), prefix=prefix)
         check_str(report, entry, path, "term", prefix=prefix)
-        check_str(report, entry, path, "translation", prefix=prefix)
+        check_str(report, entry, path, "translation", allow_empty=True, prefix=prefix)
+        if entry.get("status") == "confirmed" and not is_non_empty_str(entry.get("translation")):
+            report.error(path, f"{prefix}translation", "confirmed entries require a translation")
         check_enum(report, entry, path, "action", GLOSSARY_ACTIONS, prefix=prefix)
         check_enum(report, entry, path, "category", GLOSSARY_CATEGORIES, prefix=prefix)
         check_enum(report, entry, path, "status", GLOSSARY_STATUS, prefix=prefix)
@@ -445,11 +454,12 @@ def validate_characters(data: Any, path: Path, *, expected_series: str | None = 
 
         status = entry.get("status")
         gender = entry.get("gender")
-        if status == "confirmed":
-            if not _has_evidence(entry.get("gender_evidence")):
-                report.error(path, f"{field}.gender_evidence", "confirmed characters require gender evidence")
-            if gender in ("m", "f", "mf") and not _has_evidence(entry.get("gender_evidence")):
-                report.error(path, f"{field}.gender_evidence", "known gender requires evidence, not 'none'")
+        if status == "confirmed" and gender == "?":
+            report.error(path, f"{field}.status", "unknown gender must use status 'open', not 'confirmed'")
+        if status == "confirmed" and not _has_evidence(entry.get("gender_evidence")):
+            report.error(path, f"{field}.gender_evidence", "confirmed characters require gender evidence")
+        if status == "confirmed" and gender in ("m", "f", "mf") and not _has_evidence(entry.get("gender_evidence")):
+            report.error(path, f"{field}.gender_evidence", "known gender requires evidence, not 'none'")
         if status == "open" and gender != "?":
             report.error(path, f"{field}.gender", "open characters must use gender '?'")
 

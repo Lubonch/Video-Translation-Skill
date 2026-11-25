@@ -42,6 +42,9 @@ def default_config(workspace: Path, *, name: str, target: str, sources: list[str
             "ffmpeg": "auto",
             "ffprobe": "auto",
         },
+        "runtime": {
+            "skills_dir": ".opencode/skills",
+        },
     }
 
 
