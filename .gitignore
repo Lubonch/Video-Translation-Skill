@@ -18,6 +18,9 @@ series/*/temp/
 # Local agent memory (binary SQLite, not shareable)
 .ancleto/
 
+# Local spec-driven artifacts (kept out of the shared repository)
+aspec/
+
 # Python
 __pycache__/
 *.py[cod]
