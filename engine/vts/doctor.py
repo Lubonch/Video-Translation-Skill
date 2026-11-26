@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import platform
 import shutil
 import sys
@@ -88,6 +87,6 @@ def run_doctor(workspace: Path, *, check_tools: bool = True) -> Report:
 
     linked = workspace / ".opencode" / "skills"
     if not linked.is_dir():
-        report.warning(linked, "", "runtime skills not linked yet (optional in Phase 0)")
+        report.warning(linked, "", "runtime skills not installed; run 'vts link-skills' (optional)")
 
     return report

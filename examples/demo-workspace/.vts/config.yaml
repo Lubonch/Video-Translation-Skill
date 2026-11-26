@@ -1,0 +1,15 @@
+schema: 1
+
+workspace:
+  name: Demo Workspace
+
+defaults:
+  target_language: es
+  source_languages: [en]
+
+tools:
+  ffmpeg: auto
+  ffprobe: auto
+
+runtime:
+  skills_dir: .opencode/skills

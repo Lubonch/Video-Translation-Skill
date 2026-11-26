@@ -1,0 +1,13 @@
+schema: 1
+series: demo
+entries:
+  - term: KAIJU
+    aliases: []
+    translation: KAIJU
+    action: keep
+    category: term
+    status: confirmed
+    evidence: 01.srt:1
+    episodes:
+      - "01"
+    notes: Example confirmed term.

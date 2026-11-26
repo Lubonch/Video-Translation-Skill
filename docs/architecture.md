@@ -383,7 +383,13 @@ manual instructions. Nothing requires the CLI to read or translate a subtitle.
 - `vts skill render --series <code>` regenerates the thin series skill deterministically.
 - `vts link-skills` copies or links `skills/*` into the runtime skill directory
   (`.opencode/skills` by default, configurable).
-- `vts qa`, `vts render`, `vts registry`, `vts retime` wrap engine entry points.
+- `vts source` resolves local, embedded, or external subtitles and records provenance.
+- `vts retime` aligns and retimes an external subtitle against our copy.
+- `vts translate brief|check` prepares and verifies the translation contract.
+- `vts render` renders, verifies with ffprobe, and registers a delivery.
+- `vts registry show|aggregate` inspects series registries and rebuilds the root aggregate.
+- `vts qa` runs inventory, integrity, language, spelling, gender, waivers, and baseline.
+- `vts burned hydrate|calibrate|inventory|recover|render|verify` removes burned-in text.
 
 Manual installation is supported: copy `skills/` and `languages/` into a runtime skill
 directory, and run the Python entry points directly. The CLI is convenience, not a runtime
@@ -392,8 +398,8 @@ dependency.
 Portability:
 
 - Windows and Linux first-class.
-- `ffmpeg`/`ffprobe` resolution: `PATH` first, then a portable distribution inside the
-  workspace (`ffmpeg-*/bin/ffmpeg[.exe]`), then an explicit path in `.vts/config.yaml`.
+- `ffmpeg`/`ffprobe` resolution: explicit path in `.vts/config.yaml`, then `PATH`, then a
+  portable distribution inside the workspace (`ffmpeg-*/bin/ffmpeg[.exe]`).
 - No network access is required by the engine. Web subtitle search is performed by the agent
   under user authorization; provenance is recorded.
 

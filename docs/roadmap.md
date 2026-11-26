@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: proposal
+Status: implemented (2026-11-25)
 Companion: `docs/architecture.md`
 
 Phases are ordered by dependency. Each phase has an exit criterion that can be verified
@@ -61,6 +61,10 @@ Exit criteria:
 
 ## Phase 2 — Subtitle core (L)
 
+Status: implemented (2026-11-25) — `vts source|retime|render|registry`, retime/align reports,
+tag-preserving conversion, verified registry entries with fingerprints, root aggregate, and
+the sourcing/translation/render/registry skills.
+
 Goal: source resolution, translation support, render, and registry for one episode.
 
 Deliverables:
@@ -84,6 +88,10 @@ Exit criteria:
 ---
 
 ## Phase 3 — QA and gate (L)
+
+Status: implemented (2026-11-25) — manifest-driven inventory, `pending`/`defects`/`reviews`
+projections, content language detection, cue integrity, spelling queue, gender concordance,
+waivers, baseline regressions, and JSON evidence.
 
 Goal: the gate is trustworthy and language-aware.
 
@@ -110,6 +118,9 @@ Exit criteria:
 
 ## Phase 4 — Burned-in subtitle removal (L)
 
+Status: implemented (2026-11-25) — calibration from sampled frames, section inventory and
+10-minute gate, `mkv-softsub-clean` and explicit opaque mode, before/after verification.
+
 Goal: port the most valuable specialized asset with a safe workflow.
 
 Deliverables:
@@ -130,6 +141,9 @@ Exit criteria:
 ---
 
 ## Phase 5 — Sharing (M)
+
+Status: implemented (2026-11-25) — README, installation matrix, example workspace,
+`link-skills`, versioning policy, language-pack guide, and Windows/Linux CI.
 
 Goal: someone who is not the author can use it.
 

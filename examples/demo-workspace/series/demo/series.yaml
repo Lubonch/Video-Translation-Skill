@@ -1,0 +1,33 @@
+schema: 1
+
+code: demo
+name: Demo Series
+
+languages:
+  source: [en]
+  target: es
+
+paths:
+  original: Original
+  sub_source: Subtitulos/Originales
+  sub_target: Subtitulos/Generados
+  deliveries: Generados
+  context: contexto
+
+delivery:
+  format: mkv-softsub
+  subtitle_name: "{key}_es.ass"
+  video_name: "{key}.mkv"
+
+keys:
+  rules:
+    - regex: '^(\d+)'
+      pad: 2
+  map: {}
+
+qa:
+  guide: characters
+  waivers: Subtitulos/audit-waivers.txt
+
+registry: generated.md
+status: active

@@ -1,0 +1,10 @@
+schema: 1
+series: demo
+entries:
+  - name: Minami
+    aliases: []
+    gender: f
+    gender_evidence: 01.srt:2
+    register: neutral
+    status: confirmed
+    notes: Example confirmed character.
