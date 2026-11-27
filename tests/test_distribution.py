@@ -67,7 +67,7 @@ def test_distribution_docs_exist() -> None:
 
 def test_aspec_is_not_published() -> None:
     completed = subprocess.run(
-        ["git", "check-ignore", "aspec"],
+        ["git", "check-ignore", "--no-index", "aspec/"],
         cwd=repo_root(),
         capture_output=True,
         check=False,

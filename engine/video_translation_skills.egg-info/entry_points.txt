@@ -1,0 +1,2 @@
+[console_scripts]
+vts = vts.cli:main

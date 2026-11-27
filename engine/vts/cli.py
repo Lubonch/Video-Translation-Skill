@@ -761,7 +761,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args, extras = parser.parse_known_args(argv)
+    if extras:
+        # Python 3.11 argparse does not bind an optional trailing positional after a
+        # subcommand option (e.g. `series add demo --name Demo <workspace>`), so a
+        # single leftover path is accepted as the workspace directory.
+        if (
+            getattr(args, "path", None) is None
+            and len(extras) == 1
+            and not extras[0].startswith("-")
+        ):
+            args.path = extras[0]
+        else:
+            parser.error("unrecognized arguments: " + " ".join(extras))
     try:
         return int(args.func(args))
     except (

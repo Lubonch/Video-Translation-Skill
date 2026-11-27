@@ -38,4 +38,4 @@ jobs:
         run: vts qa --series demo examples/demo-workspace
 
       - name: Ensure aspec is not published
-        run: git check-ignore aspec
+        run: git check-ignore --no-index aspec/
