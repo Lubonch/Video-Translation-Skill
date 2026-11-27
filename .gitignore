@@ -26,6 +26,12 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+*.egg-info/
+build/
+dist/
+
+# uv-managed local environment/lock artifacts (this project installs with pip)
+uv.lock
 
 # OS / editors
 .DS_Store
